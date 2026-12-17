@@ -1,0 +1,18 @@
+version: 2
+registries:
+  jitpack:
+    type: maven-repository
+    url: https://jitpack.io
+updates:
+  # Daily, so a NewPipeExtractor fix for a YouTube change lands as a PR quickly.
+  - package-ecosystem: gradle
+    directory: /
+    registries: [jitpack]
+    schedule:
+      interval: daily
+    allow:
+      - dependency-name: "com.github.TeamNewPipe:NewPipeExtractor"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

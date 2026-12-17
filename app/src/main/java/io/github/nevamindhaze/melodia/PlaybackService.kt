@@ -6,6 +6,8 @@ import androidx.annotation.OptIn
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.datasource.DefaultHttpDataSource
@@ -38,7 +40,7 @@ class PlaybackService : MediaSessionService() {
                 val url = try {
                     YouTube.streamUrl(spec.uri.host!!)
                 } catch (e: Exception) {
-                    throw IOException("Couldn't load this song from YouTube Music", e)
+                    throw IOException(YouTube.friendlyError(e), e)
                 }
                 spec.withUri(Uri.parse(url))
             }
@@ -54,6 +56,10 @@ class PlaybackService : MediaSessionService() {
             )
             .setHandleAudioBecomingNoisy(true)
             .build()
+        player.addListener(object : Player.Listener {
+            // A cached link YouTube now rejects (403) would fail again on retry; fetch fresh ones.
+            override fun onPlayerError(error: PlaybackException) = YouTube.clearStreamCache()
+        })
         session = MediaSession.Builder(this, player)
             .setCallback(object : MediaSession.Callback {
                 override fun onAddMediaItems(

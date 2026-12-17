@@ -31,7 +31,13 @@ You can also open the folder in Android Studio.
 
 Search and stream lookup use [NewPipeExtractor](https://github.com/TeamNewPipe/NewPipeExtractor). A YouTube song goes into the queue as `ytm://<videoId>`, and the real audio URL is fetched only when playback reaches it, so queued songs don't expire.
 
-Melodia isn't affiliated with YouTube or Google. Streaming through an unofficial client may go against YouTube's Terms of Service, and it can break whenever YouTube changes its API.
+Melodia isn't affiliated with YouTube or Google. Streaming through an unofficial client may go against YouTube's Terms of Service.
+
+When YouTube changes its site, streaming can break until NewPipeExtractor ships a fix. To keep that window short:
+
+- Dependabot checks daily for a new NewPipeExtractor release and opens a pull request. Merge it, and Actions builds a fixed APK.
+- The app explains failures in plain words: rate-limited, region-locked, Premium-only, no connection, or "YouTube changed something", which means an update is needed.
+- If YouTube rejects a cached stream link, Melodia drops it, and tapping play fetches a fresh one.
 
 ## License
 

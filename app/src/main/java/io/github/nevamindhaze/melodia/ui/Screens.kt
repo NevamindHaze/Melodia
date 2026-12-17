@@ -127,7 +127,7 @@ fun SearchScreen(actions: SongActions) {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
-                error = "Search failed: ${e.message ?: e.javaClass.simpleName}"
+                error = YouTube.friendlyError(e)
             }
             loading = false
         }

@@ -35,7 +35,11 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
     private val listener = object : Player.Listener {
         override fun onEvents(player: Player, events: Player.Events) = sync(player)
         override fun onPlayerError(e: PlaybackException) {
-            error = e.cause?.message ?: e.errorCodeName
+            error = if (e.errorCode == PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS) {
+                "YouTube refused the stream. Tap play to retry with a fresh link."
+            } else {
+                e.cause?.message ?: e.errorCodeName
+            }
         }
     }
 
