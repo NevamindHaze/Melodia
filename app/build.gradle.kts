@@ -12,13 +12,33 @@ android {
         applicationId = "io.github.nevamindhaze.melodia"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        // CI run numbers only go up, so every release can install over the last one.
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toInt() ?: 1
+        versionCode = build
+        versionName = "0.1.$build"
+    }
+
+    val keystore = System.getenv("KEYSTORE_PATH")
+    signingConfigs {
+        if (keystore != null) {
+            create("release") {
+                storeFile = file(keystore)
+                storeType = "pkcs12"
+                storePassword = System.getenv("KEYSTORE_PASSWORD")
+                keyAlias = "melodia"
+                keyPassword = System.getenv("KEYSTORE_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
+            if (keystore != null) signingConfig = signingConfigs.getByName("release")
+        }
+        debug {
+            // Debug builds install next to the release app instead of clashing with its signature.
+            applicationIdSuffix = ".debug"
         }
     }
     compileOptions {
