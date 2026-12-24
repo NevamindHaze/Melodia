@@ -49,7 +49,7 @@ jobs:
           echo "APK=$APK" >> "$GITHUB_ENV"
       - name: Publish GitHub release
         if: github.event_name != 'pull_request'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: v0.1.${{ github.run_number }}
           name: Melodia 0.1.${{ github.run_number }}
